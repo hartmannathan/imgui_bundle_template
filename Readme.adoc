@@ -215,8 +215,10 @@ export ANDROID_HOME=/Users/YourName/Library/Android/sdk
 export ANDROID_NDK_HOME=/Users/YourName/Library/Android/sdk/ndk/26.1.10909125
 
 mkdir build_android && cd build_android
-../external/imgui_bundle/external/hello_imgui/hello_imgui/tools/android/cmake_arm-android.sh ..
+../external/imgui_bundle/external/hello_imgui/hello_imgui/tools/android/cmake_arm64-android.sh ..
 ----
+
+The Android Studio project builds the app for all ABIs (`armeabi-v7a`, `arm64-v8a`, `x86`, `x86_64`), old 32-bit phones included. `cmake_arm-android.sh` (32-bit ARM) gives the same project.
 
 ===== 3. Open the project in Android Studio
 It should be located in `build_android/imgui_bundle_example_integration_AndroidStudio`
