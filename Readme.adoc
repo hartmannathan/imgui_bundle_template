@@ -188,24 +188,22 @@ Open a browser, and navigate to [http://localhost:8000](http://localhost:8000).
 ==== Build for Android
 
 ===== 1. Clone imgui_bundle
-You will need to clone imgui_bundle. In this example, we clone hello_imgui inside hello_imgui_template/external/hello_imgui
+This step is required for Android, since step 2 uses a script from imgui_bundle.
 
-Note: external/ is mentioned in .gitignore
+As for Linux and macOS, we clone imgui_bundle inside `external/imgui_bundle`.
 
 [source, bash]
 ----
 mkdir -p external && cd external
 git clone https://github.com/pthom/imgui_bundle.git
-cd imgui_bundle && git submodule update --init --recursive && cd ..
-cd ..
+cd imgui_bundle && git submodule update --init --recursive
+cd ../..
 ----
 
-Add this line at the top of your CMakeLists.txt
+Notes:
 
-[source, cmake]
-----
-add_subdirectory(external/imgui_bundle)
-----
+* `external/` is mentioned in `.gitignore`
+* The main CMakeLists will detect the presence of `external/imgui_bundle` and will use it: there is nothing to add to CMakeLists.txt.
 
 ===== 2. Create the Android Studio project
 
